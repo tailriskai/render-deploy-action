@@ -83,7 +83,7 @@ async function createPreview() {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        imageUrl: IMAGE_URL
+        imagePath: IMAGE_URL
       })
     },
   );
