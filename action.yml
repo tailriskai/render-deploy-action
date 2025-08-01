@@ -1,5 +1,5 @@
 name: "Render Deploy Action - fork"
-description: "Trigger a Render service deploy"
+description: "Trigger a Render service deploy or create a preview deployment"
 inputs:
   service-id:
     description: "ID of the service to deploy"
@@ -7,9 +7,16 @@ inputs:
   api-key:
     description: "A Render API key"
     required: true
+  deployment-type:
+    description: "Type of deployment - 'deploy' for regular deployment or 'preview' for preview deployment"
+    required: false
+    default: "deploy"
+  image-url:
+    description: "Image URL for preview deployment (required when deployment-type is 'preview')"
+    required: false
   wait-for-success:
     description: "Should job wait for deployment to succeed"
-    required: false 
+    required: false
 runs:
   using: "node16"
   main: "dist/index.js"
